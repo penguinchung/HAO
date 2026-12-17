@@ -580,12 +580,15 @@ body{background:
 a.nd-vid{display:block;cursor:pointer}
 @media (max-width:520px){.nd-card{gap:14px;padding:14px}.nd-vid{width:112px}.nd-body{gap:8px}.nd-body h3{font-size:20px}}
 
-/* events */
-.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-#events .wrap{display:flex;justify-content:center}
-.ev-img{all:unset;box-sizing:border-box;display:block;width:100%;max-width:480px;cursor:zoom-in;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:#f6ede3}
-.ev-img:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
-.ev-img img{width:100%;height:auto;display:block}
+/* events（與新機型卡片並排） */
+.nd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.ev-thumb{all:unset;box-sizing:border-box;display:block;width:150px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#f6ede3;cursor:zoom-in}
+.ev-thumb:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.ev-thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ev-more{all:unset;cursor:pointer;justify-self:start;font-size:14px;font-weight:700;color:var(--ice);border-bottom:1px solid var(--line-strong);padding-bottom:1px}
+.ev-more:hover{border-bottom-color:var(--ice)}
+.ev-more:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+@media (max-width:520px){.ev-thumb{width:112px}}
 </style>
 </head>
 <body>
@@ -623,17 +626,10 @@ a.nd-vid{display:block;cursor:pointer}
   </div>
 </header>
 
-<!-- EVENTS：活動期間請改 data-start / data-end（YYYY-MM-DD，留空＝不限），過了結束日會自動隱藏 -->
-<section class="block" id="events" data-start="" data-end="" aria-labelledby="evT">
-  <div class="wrap">
-    <h2 id="evT" class="sr">門市活動</h2>
-    <button type="button" class="zoom ev-img" aria-label="放大查看活動總覽"><img src="events.jpg?v=1217" alt="門市活動總覽：指定型號玻璃貼買一送一、加購品牌保護殼或指定配件現折200元、購買HAO高透光拍照專用鏡頭贈全透明霧面底座保護貼" width="931" height="1569" loading="lazy"></button>
-  </div>
-</section>
-
 <!-- NEW DEVICE -->
 <section class="newdev" id="duo">
   <div class="wrap">
+    <div class="nd-grid">
     <div class="nd-card bracket">
       <a class="nd-vid" href="https://www.instagram.com/reel/De6jmAJzw3r/" target="_blank" rel="noopener" aria-label="到 Instagram 觀看 iPhone Duo 完整影片"><video src="duo-demo.mp4" poster="duo-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="iPhone Duo 施工前後實拍影片"></video></a>
       <div class="nd-body">
@@ -643,6 +639,16 @@ a.nd-vid{display:block;cursor:pointer}
         <p class="nd-note">現場施工實拍，貼合前後直接看影片。</p>
         <a class="nd-link" href="https://www.instagram.com/reel/De6jmAJzw3r/" target="_blank" rel="noopener">到 IG 看完整影片 →</a>
       </div>
+    </div>
+    <!-- 活動：活動期間請改 data-start / data-end（YYYY-MM-DD，留空＝不限），過了結束日會自動隱藏 -->
+    <div class="nd-card bracket ev-card" id="events" data-start="" data-end="">
+      <button type="button" class="zoom ev-thumb" aria-label="放大查看活動總覽"><img src="events.jpg?v=1217" alt="門市活動總覽：指定型號玻璃貼買一送一、加購品牌保護殼或指定配件現折200元、購買HAO高透光拍照專用鏡頭贈全透明霧面底座保護貼" width="931" height="1569"></button>
+      <div class="nd-body">
+        <p class="eyebrow">門市活動</p>
+        <h3>現正活動</h3>
+        <button type="button" class="nd-link ev-more">點圖看活動內容 →</button>
+      </div>
+    </div>
     </div>
   </div>
 </section>
@@ -1413,6 +1419,8 @@ const LINE_URL = "https://lin.ee/P3PiSPZ";
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
   const s = el.dataset.start, e = el.dataset.end;
   if ((s && today < s) || (e && today > e)) el.hidden = true;
+  const more = el.querySelector(".ev-more"), th = el.querySelector(".ev-thumb");
+  if (more && th) more.addEventListener("click", () => th.click());
 })();
 </script>
 
