@@ -579,6 +579,13 @@ body{background:
 .nd-link:hover{border-bottom-color:var(--ice)}
 a.nd-vid{display:block;cursor:pointer}
 @media (max-width:520px){.nd-card{gap:14px;padding:14px}.nd-vid{width:112px}.nd-body{gap:8px}.nd-body h3{font-size:20px}}
+
+/* events */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#events .wrap{display:flex;justify-content:center}
+.ev-img{all:unset;box-sizing:border-box;display:block;width:100%;max-width:480px;cursor:zoom-in;border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:#f6ede3}
+.ev-img:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.ev-img img{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
@@ -615,6 +622,14 @@ a.nd-vid{display:block;cursor:pointer}
     <div class="logo-box bracket"><img src="logo.png" alt="小豪包膜 Best Protector 標誌"></div>
   </div>
 </header>
+
+<!-- EVENTS：活動期間請改 data-start / data-end（YYYY-MM-DD，留空＝不限），過了結束日會自動隱藏 -->
+<section class="block" id="events" data-start="" data-end="" aria-labelledby="evT">
+  <div class="wrap">
+    <h2 id="evT" class="sr">門市活動</h2>
+    <button type="button" class="zoom ev-img" aria-label="放大查看活動總覽"><img src="events.jpg?v=1217" alt="門市活動總覽：指定型號玻璃貼買一送一、加購品牌保護殼或指定配件現折200元、購買HAO高透光拍照專用鏡頭贈全透明霧面底座保護貼" width="931" height="1569" loading="lazy"></button>
+  </div>
+</section>
 
 <!-- NEW DEVICE -->
 <section class="newdev" id="duo">
@@ -1388,6 +1403,16 @@ const LINE_URL = "https://lin.ee/P3PiSPZ";
   closeBtn.addEventListener("click", close);
   lb.addEventListener("click", e => { if (e.target === lb) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) close(); });
+})();
+</script>
+
+<script>
+// 活動區塊：超過 data-end 的隔天自動隱藏（以台灣時間為準）
+(function(){
+  const el = document.getElementById("events"); if (!el) return;
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
+  const s = el.dataset.start, e = el.dataset.end;
+  if ((s && today < s) || (e && today > e)) el.hidden = true;
 })();
 </script>
 
