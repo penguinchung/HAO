@@ -60,11 +60,6 @@ header.hero{padding:44px 0 28px;border-bottom:1px solid var(--line)}
 .headline em{font-style:normal;color:var(--ice)}
 .box strong{color:var(--fg)}
 .src{font-size:14px;color:var(--muted)}
-.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0 0}
-@media (min-width:700px){.facts{grid-template-columns:repeat(4,1fr)}}
-.fact{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center}
-.fact b{display:block;font-size:21px;font-weight:900;color:var(--ice);line-height:1.3}
-.fact span{font-size:13px;color:var(--muted)}
 .call{margin-top:16px;border:1px solid var(--line-strong);border-radius:14px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;background:rgba(166,219,239,.06)}
 .call .lb{font-size:13px;color:var(--muted)}
 .call a.tel{font-size:clamp(24px,6vw,32px);font-weight:900;color:var(--fg);text-decoration:none;line-height:1.3;display:block}
@@ -112,6 +107,11 @@ figure.poster figcaption{text-align:center;color:var(--muted);font-size:13px;mar
 .price .p small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
 .price ul{margin:0;padding-left:1.2em}
 .price li{margin:3px 0}
+
+.chats{display:grid;gap:12px;margin:16px 0 12px}
+@media (min-width:700px){.chats{grid-template-columns:repeat(3,1fr)}}
+.shot{display:flex;align-items:center;background:#fff;border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;padding:12px}
+.shot img{width:100%;height:auto}
 
 details.faq{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
 details.faq summary{cursor:pointer;font-weight:700;font-size:16.5px;padding:15px 20px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:48px}
@@ -167,12 +167,6 @@ footer p{margin:0 0 8px}
       <p class="src">Apple 官方文件：<a href="https://support.apple.com/en-us/149898" target="_blank" rel="noopener">How to take care of your iPhone Duo（support.apple.com）</a></p>
     </div>
 
-    <div class="facts" aria-label="HAO Duo 重點">
-      <div class="fact"><b>0.03mm</b><span>TPU 軟膜・可彎折</span></div>
-      <div class="fact"><b>NT$1,680</b><span>售價</span></div>
-      <div class="fact"><b>30 分鐘內</b><span>施工・不用預約</span></div>
-      <div class="fact"><b>滿意再付款</b><span>完工現場測試</span></div>
-    </div>
 
 
     <nav class="toc" aria-label="本頁目錄">
@@ -181,6 +175,7 @@ footer p{margin:0 0 8px}
       <a href="#construction">施工與拆除</a>
       <a href="#not-for">哪些人不建議貼</a>
       <a href="#fold">Galaxy Z Fold 版</a>
+      <a href="#reviews">客人回饋</a>
       <a href="#faq">常見問題</a>
       <a href="#stores">門市資訊</a>
     </nav>
@@ -263,7 +258,7 @@ footer p{margin:0 0 8px}
     <h2><span class="no">05</span>Galaxy Z Fold 內螢幕保護貼</h2>
     <p class="sub">三星這邊的情況不同：原廠換膜政策已經改變。</p>
     <p><strong>台灣三星自 2026-12-01 起，Galaxy Z 系列的「螢幕保護貼免費更換服務」僅適用於 2026-11-30（含）以前購機者</strong>（購機一年內可享有兩次）；12-01 起購機者，之後若要更換需自費。Fold 系列原廠更換費用依三星現行維修費用表為 <strong>NT$800</strong>。</p>
-    <p class="src">來源：<a href="https://www.samsung.com/tw/support/newsalert/130025/" target="_blank" rel="noopener">台灣三星「Galaxy Z 星鑽尊榮服務調整公告」（samsung.com/tw）</a></p>
+    <p class="src">來源：<a href="https://www.samsung.com/tw/support/galaxy-z-premier-service/" target="_blank" rel="noopener">台灣三星「Galaxy Z 星鑽尊榮服務」（samsung.com/tw）</a>；更換費用見<a href="https://3c.ltn.com.tw/news/68495" target="_blank" rel="noopener">自由時報 3C 科技報導</a></p>
 
     <p style="margin-top:18px"><strong>HAO Fold AR 摺疊內螢幕保護貼</strong>適用 Fold7、Fold8、Fold8 Ultra：0.03mm AR 軟膜，直接貼在原廠貼上、原廠貼沒壞不拆；主打更滑順、指紋較少，AR 抗反射讓畫面更透亮。</p>
     <div class="specs2">
@@ -284,8 +279,19 @@ footer p{margin:0 0 8px}
     </div>
   </section>
 
+  <section class="block" id="reviews">
+    <h2><span class="no">06</span>客人回饋</h2>
+    <p class="sub">客人傳來的訊息，原始截圖。</p>
+    <div class="chats">
+      <a class="shot" href="review-1.png" target="_blank" rel="noopener"><img src="review-1.png" alt="客人訊息截圖：目前用起來還好嗎？客人回覆：非常完美，太晚貼了" width="1182" height="315" loading="lazy"></a>
+      <a class="shot" style="background:#fffaf7" href="review-2.png" target="_blank" rel="noopener"><img src="review-2.png" alt="客人 LINE 訊息截圖：目前用下來還好嗎？客人回覆：不錯" width="880" height="254" loading="lazy"></a>
+      <a class="shot" href="review-3.png" target="_blank" rel="noopener"><img src="review-3.png" alt="客人訊息截圖：亮面的螢幕94讚" width="1168" height="410" loading="lazy"></a>
+    </div>
+    <p class="fine">個人使用感受，實際感受因人而異。</p>
+  </section>
+
   <section class="block" id="faq">
-    <h2><span class="no">06</span>常見問題</h2>
+    <h2><span class="no">07</span>常見問題</h2>
 
     <details class="faq" open>
       <summary>Apple 說不要貼，為什麼你們還賣？</summary>
@@ -338,13 +344,13 @@ footer p{margin:0 0 8px}
       <summary>Fold 原廠換膜，現在還免費嗎？</summary>
       <div class="ans">
         <p>看購機日期：台灣三星自 2026-12-01 起，Galaxy Z 系列的螢幕保護貼免費更換服務，僅適用於 2026-11-30（含）以前購機者（一年內兩次）。12-01 起購機者需自費，Fold 系列依三星現行維修費用表為 NT$800。</p>
-        <p>HAO Fold AR 是另一種選擇：0.03mm AR 軟膜 NT$1,680，直接貼在原廠貼上、沒壞不拆，完工現場測試滿意再付款。詳見<a href="https://www.samsung.com/tw/support/newsalert/130025/" target="_blank" rel="noopener">台灣三星官方公告</a>。</p>
+        <p>HAO Fold AR 是另一種選擇：0.03mm AR 軟膜 NT$1,680，直接貼在原廠貼上、沒壞不拆，完工現場測試滿意再付款。詳見<a href="https://www.samsung.com/tw/support/galaxy-z-premier-service/" target="_blank" rel="noopener">台灣三星官方說明</a>。</p>
       </div>
     </details>
   </section>
 
   <section class="block" id="stores">
-    <h2><span class="no">07</span>門市資訊</h2>
+    <h2><span class="no">08</span>門市資訊</h2>
     <p class="sub">查現貨：打客服專線 <a href="tel:+886966622999"><strong>0966-622-999</strong></a>，或用門市 LINE 詢問。</p>
 
     <article class="store main bracket">
@@ -409,8 +415,8 @@ footer p{margin:0 0 8px}
   </section>
 
   <footer>
-    <p>資料來源：<a href="https://support.apple.com/en-us/149898" target="_blank" rel="noopener">Apple 官方支援文件</a>、<a href="https://www.samsung.com/tw/support/newsalert/130025/" target="_blank" rel="noopener">台灣三星 Galaxy Z 星鑽尊榮服務調整公告</a>。產品規格與售價以門市現場說明為準。</p>
-    <p>小豪包膜 HAO・最後更新 2026-12-29</p>
+    <p>資料來源：<a href="https://support.apple.com/en-us/149898" target="_blank" rel="noopener">Apple 官方支援文件</a>、<a href="https://www.samsung.com/tw/support/galaxy-z-premier-service/" target="_blank" rel="noopener">台灣三星 Galaxy Z 星鑽尊榮服務</a>。產品規格與售價以門市現場說明為準。</p>
+    <p>小豪包膜 HAO・最後更新 2027-01-01</p>
   </footer>
 </main>
 
